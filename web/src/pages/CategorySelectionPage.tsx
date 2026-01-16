@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { categories } from '../data/flashcards'
+import type { Category } from '../data/flashcards'
 
 import './CategorySelectionPage.css'
 
@@ -10,7 +11,18 @@ interface CategorySelectionPageProps {
 }
 
 export function CategorySelectionPage({ mode }: CategorySelectionPageProps) {
+  const navigate = useNavigate()
   const title = mode === 'study' ? 'Choose a category to study' : 'Choose a category to quiz'
+
+  const handleCategoryClick = (categoryId: Category) => {
+    if (mode === 'study') {
+      navigate(`/study/${categoryId}`)
+    } else {
+      // Quiz mode will be implemented in Phase 4
+      // For now, navigate to study as placeholder
+      navigate(`/study/${categoryId}`)
+    }
+  }
 
   return (
     <main className="category">
@@ -21,8 +33,11 @@ export function CategorySelectionPage({ mode }: CategorySelectionPageProps) {
         <ul className="category__list">
           {categories.map((category) => (
             <li key={category.id} className="category__item">
-              {/* In later phases these links can lead to study/quiz flows */}
-              <button type="button" className="category__button" disabled>
+              <button
+                type="button"
+                className="category__button"
+                onClick={() => handleCategoryClick(category.id)}
+              >
                 {category.label}
               </button>
             </li>
